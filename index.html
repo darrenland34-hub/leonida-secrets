@@ -12,8 +12,9 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 .neon { text-shadow: 0 0 10px #ec4899, 0 0 20px #8b5cf6; }
 .card { background: rgba(30, 27, 75, 0.8); border: 1px solid #ec4899; border-radius: 12px; transition: transform 0.2s; }
 .card:hover { transform: translateY(-4px); box-shadow: 0 0 20px rgba(236, 72, 153, 0.5); }
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; align-items: center; justify-content: center; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; align-items: center; justify-content: center; overflow-y: auto; }
 .modal.active { display: flex; }
+.progress-input { background: #1e1b4b; border: 1px solid #ec4899; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; width: 5rem; }
 </style>
 </head>
 <body class="font-sans">
@@ -33,49 +34,84 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 <div>
 <h1 class="text-5xl md:text-7xl font-black neon mb-4">LEONIDA SECRETS</h1>
 <p class="text-xl md:text-2xl text-pink-300 mb-6">Unofficial GTA 6 Fan Guide – Cheats, Map, NPCs, Weapons, Collectibles & More</p>
-<p class="text-sm opacity-70">Fan-made. Not affiliated with Rockstar Games. For entertainment only.</p>
+<p class="text-sm opacity-70">Fan-made. Not affiliated with Rockstar Games. For entertainment only. Data from community sources (Dec 2026).</p>
 </div>
 </header>
 
 <section id="cheats" class="max-w-6xl mx-auto px-4 py-16">
-<h2 class="text-4xl font-bold neon mb-8 text-center">Cheat Codes</h2>
-<p class="text-center mb-8 text-pink-200">Enter on your phone in-game. After story progress. Use at your own risk – can affect trophies.</p>
+<h2 class="text-4xl font-bold neon mb-4 text-center">Cheat Codes</h2>
+<div class="card p-6 mb-8">
+<h3 class="text-2xl font-bold text-pink-400 mb-4">How to Enter Cheats (PS5 / Xbox Series X|S)</h3>
+<ol class="list-decimal list-inside space-y-2">
+<li>Finish the main story. Cheats appear under Progress → Cheats after credits.</li>
+<li>Each cheat has its own unlock challenge (e.g. shooting medals, money spent). Complete it first — locked codes do nothing.</li>
+<li>In free roam, press <strong>Up on D-pad</strong> to open the phone.</li>
+<li>Hold <strong>L1 (PS5) / LB (Xbox)</strong>, then press <strong>R1 / RB</strong>.</li>
+<li>Enter the D-pad sequence (↑ ↓ ← →). Same on both consoles. No phone numbers.</li>
+</ol>
+<p class="mt-4 text-sm text-yellow-300">Warning: Using cheats disables saving, trophies, and achievements for the session. Use a separate save.</p>
+</div>
+<p class="text-center mb-6 text-pink-200">61 total cheats (10 Player, 11 Combat, 21 Vehicle Spawns, 3 Environment, 16 Screen Filters). Codes from community reports.</p>
 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-<div class="card p-6 cursor-pointer" onclick="openModal('cheat1')">
-<h3 class="text-xl font-bold text-pink-400">All Weapons</h3>
-<p class="mt-2">Unlock every gun, melee & explosive.</p>
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatMoney')">
+<h3 class="text-xl font-bold text-pink-400">$250,000</h3>
+<p class="mt-2">Instant cash. Code: ↑ → ↓ ← ↑ ← ↓ →</p>
+<p class="text-sm mt-1">Unlock: Finish story</p>
 </div>
-<div class="card p-6 cursor-pointer" onclick="openModal('cheat2')">
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatAmmo')">
 <h3 class="text-xl font-bold text-pink-400">Infinite Ammo</h3>
-<p class="mt-2">Never reload.</p>
+<p class="mt-2">Never reload. Code: ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓</p>
+<p class="text-sm mt-1">Unlock: 25 silver+ shooting medals</p>
 </div>
-<div class="card p-6 cursor-pointer" onclick="openModal('cheat3')">
-<h3 class="text-xl font-bold text-pink-400">Wanted Level Down</h3>
-<p class="mt-2">Clear stars instantly.</p>
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatMaxAmmo')">
+<h3 class="text-xl font-bold text-pink-400">Max Ammo</h3>
+<p class="mt-2">Fill all ammo. Code: ↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←</p>
+<p class="text-sm mt-1">Unlock: 25 bronze+ medals</p>
+</div>
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatFocus')">
+<h3 class="text-xl font-bold text-pink-400">Unlimited Focus</h3>
+<p class="mt-2">Focus never drains. Code: ↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →</p>
+<p class="text-sm mt-1">Unlock: Finish story</p>
+</div>
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatHeat')">
+<h3 class="text-xl font-bold text-pink-400">Raise Heat Level</h3>
+<p class="mt-2">Code: ← ↓ → ↓ ↑ ↓ ↑</p>
+<p class="text-sm mt-1">Unlock: Lose 3-star wanted 25 times</p>
+</div>
+<div class="card p-6 cursor-pointer" onclick="openModal('cheatDrunk')">
+<h3 class="text-xl font-bold text-pink-400">Drunk</h3>
+<p class="mt-2">You + partner drunk. Code: ↑ ← → ↑ ↑ ← → ↑ ← →</p>
+<p class="text-sm mt-1">Unlock: Spend $2,500 on alcohol</p>
 </div>
 </div>
+<p class="text-center mt-6 text-sm opacity-70">More vehicle spawns, weather, filters, etc. Check in-game Progress or full community lists. Codes may update with patches.</p>
 </section>
 
 <section id="map" class="max-w-6xl mx-auto px-4 py-16 bg-black/30">
 <h2 class="text-4xl font-bold neon mb-8 text-center">Leonida Map</h2>
-<p class="text-center mb-8">5 counties: Vice City, Grassrivers, Ambrosia, Port Gellhorn, and more. Vice City is the neon heart.</p>
-<div class="grid md:grid-cols-3 gap-6">
-<div class="card p-6"><h3 class="font-bold text-pink-400">Vice City</h3><p>Neon downtown, beaches, clubs. Main story hub.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Grassrivers</h3><p>Swamps, gators, rural vibes.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Ambrosia</h3><p>Luxury, islands, resorts.</p></div>
+<p class="text-center mb-8">Leonida (Florida-inspired) has multiple counties. Vice City is the neon heart of the story.</p>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="card p-6"><h3 class="font-bold text-pink-400">Vice City / Vice-Dale</h3><p>Neon downtown, beaches, clubs, main story hub. High density of activities.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Grassrivers</h3><p>Swamps, alligators, rural areas, hunting and fishing.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Ambrosia / Keys</h3><p>Luxury islands, resorts, marinas, early story areas for Jason.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Port Gellhorn</h3><p>Industrial, motels, Chapter 2 recovery zone.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Other Areas</h3><p>Lummox, Kelly, Leonard, Mariana counties + national parks. Spread of collectibles and unique finds.</p></div>
 </div>
 </section>
 
 <section id="characters" class="max-w-6xl mx-auto px-4 py-16">
 <h2 class="text-4xl font-bold neon mb-8 text-center">Main Characters</h2>
+<p class="text-center mb-8 text-pink-200">Click for background, relationships, and story notes (light spoilers).</p>
 <div class="grid md:grid-cols-2 gap-8">
-<div class="card p-8">
+<div class="card p-8 cursor-pointer" onclick="openModal('jason')">
 <h3 class="text-2xl font-bold text-pink-400">Jason Duval</h3>
-<p class="mt-4">Ex-con, resourceful, Vice City local. Partner to Lucia. Background involves prison time and survival in Leonida's underworld.</p>
+<p class="mt-4">Former Army Staff Sergeant. Works for smuggler Brian Heder in the Keys. Wants an easy life but keeps getting pulled deeper. Played by Dylan Rourke.</p>
+<p class="mt-2 text-sm text-pink-300">Click for full bio →</p>
 </div>
-<div class="card p-8">
+<div class="card p-8 cursor-pointer" onclick="openModal('lucia')">
 <h3 class="text-2xl font-bold text-pink-400">Lucia Caminos</h3>
-<p class="mt-4">Bold, ambitious, street-smart. From a tough background, she drives the duo's rise in the criminal world of Vice City.</p>
+<p class="mt-4">Puerto Rican descent, from Liberty City. Skilled fighter trained by her father. Recently released from prison. Ambitious for the "good life." Played by Manni L. Perez. First main-series female lead.</p>
+<p class="mt-2 text-sm text-pink-300">Click for full bio →</p>
 </div>
 </div>
 </section>
@@ -85,16 +121,16 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 <p class="text-center mb-8 text-pink-200">66 standard weapons (53 guns, 9 melee, 4 explosives) + ~130 unique variants. Customize at Ammu-Nation / gun shops.</p>
 <div class="mb-8 card p-6">
 <h3 class="text-2xl font-bold text-pink-400 mb-4">Attachment Types</h3>
-<p>Up to 12 categories depending on the gun: Barrels, Foregrips, Handguards, Lights, Magazines, Muzzles & Suppressors, Optics, Pistol Grips, Stocks, Triggers, Slides, Iron Sights.</p>
-<p class="mt-2">Stats affected: Damage, Accuracy, Handling, Range, Mag Size. Unique variants come pre-modded and cannot take further attachments.</p>
+<p>Up to 12 categories: Barrels, Foregrips, Handguards, Lights, Magazines, Muzzles & Suppressors, Optics, Pistol Grips, Stocks, Triggers, Slides, Iron Sights.</p>
+<p class="mt-2">Affects Damage, Accuracy, Handling, Range, Mag Size. Unique variants (gold minimap icon) are pre-modded and kept forever; no further attachments.</p>
 </div>
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
 <div class="card p-6">
 <h3 class="font-bold text-pink-400">Pistols (8)</h3>
 <ul class="mt-2 text-sm space-y-1">
 <li>Scorpio Nipper .38 – $550</li>
-<li>Girardi ES9 – $700 (Jason’s sidearm)</li>
-<li>Klose K17 – $975 (Lucia’s sidearm)</li>
+<li>Girardi ES9 – $700 (Jason’s)</li>
+<li>Klose K17 – $975 (Lucia’s)</li>
 <li>Duke 1922 – $1,050</li>
 <li>Girardi ES18 – $1,550</li>
 <li>Klose K17 MCD – $1,700</li>
@@ -126,7 +162,7 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 <h3 class="font-bold text-pink-400">Shotguns (11)</h3>
 <ul class="mt-2 text-sm space-y-1">
 <li>Moreland 850 – $700</li>
-<li>Shrewsbury Drifter</li>
+<li>Shrewsbury Drifter / Hobo</li>
 <li>Kozlov KVGA-12 – $3,650</li>
 <li>Goodwin Comshot 12</li>
 </ul>
@@ -141,22 +177,54 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 </ul>
 </div>
 <div class="card p-6">
-<h3 class="font-bold text-pink-400">Snipers & Others</h3>
+<h3 class="font-bold text-pink-400">Snipers, MG, Launchers</h3>
 <ul class="mt-2 text-sm space-y-1">
 <li>Laird 350 – $950</li>
-<li>Machine Guns: ADB M350, Goodwin LMG 6</li>
-<li>Launchers: Hillinger Boomer, etc.</li>
-<li>Melee: Bat, knuckles, knife, etc.</li>
-<li>Explosives: Frag, Molotov, Sticky</li>
+<li>ADB M350 / Goodwin LMG 6</li>
+<li>Hillinger Boomer etc.</li>
+<li>Melee + Explosives (4)</li>
 </ul>
 </div>
 </div>
-<p class="text-center mt-8 text-sm opacity-70">Most available at Ammu-Nation. Unique variants marked with gold icon on minimap. Data based on community reports (Nov 2026).</p>
+<h3 class="text-2xl font-bold text-pink-400 mb-4 text-center">Example Unique Weapons (Free / Easy)</h3>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="card p-4"><strong>Assassin Nipper .38</strong><br>Hatch in derelict spy boat, SE Permit Keys.</div>
+<div class="card p-4"><strong>Crabshack VF5</strong><br>Boathouse at Pelican Valley research outpost (code 0212).</div>
+<div class="card p-4"><strong>Swamp Bait Akulus + Cruel Huntsman’s SM-69</strong><br>Ruined cabin in Pelican Valley swamp (boat access).</div>
+<div class="card p-4"><strong>Donnie’s H&L .38</strong><br>Trunk of Donnie’s car in early mission (missable).</div>
+<div class="card p-4"><strong>Kingfishers W-22</strong><br>Fishing Shacks illegal op, Wetman Bay.</div>
+<div class="card p-4"><strong>Ultimate Edition</strong><br>Engraved Jason/Lucia pistols + Morgan revolvers.</div>
+</div>
+<p class="text-center mt-6 text-sm opacity-70">~130 total uniques. Many in gang hideouts/illegal ops or specific shops. Gold icon on minimap. Community maps available.</p>
 </section>
 
 <section id="collectibles" class="max-w-6xl mx-auto px-4 py-16">
 <h2 class="text-4xl font-bold neon mb-4 text-center">Collectibles</h2>
-<p class="text-center mb-8 text-pink-200">Track toward 100% completion. Sell cards at pawn shops (they stay in collection).</p>
+<p class="text-center mb-8 text-pink-200">Track toward 100% completion. Progress saved in this browser (localStorage).</p>
+
+<div class="card p-6 mb-10">
+<h3 class="text-2xl font-bold text-pink-400 mb-4 text-center">Your Progress Tracker</h3>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+<div>
+<label class="block text-sm">Card Sets Completed (0-18)</label>
+<input type="number" id="sets" min="0" max="18" class="progress-input mt-1" onchange="saveProgress()">
+</div>
+<div>
+<label class="block text-sm">Flamingos Destroyed (0-125)</label>
+<input type="number" id="flamingos" min="0" max="125" class="progress-input mt-1" onchange="saveProgress()">
+</div>
+<div>
+<label class="block text-sm">WAiNK Scans (0-112)</label>
+<input type="number" id="waink" min="0" max="112" class="progress-input mt-1" onchange="saveProgress()">
+</div>
+<div>
+<label class="block text-sm">Underwater (0-33)</label>
+<input type="number" id="underwater" min="0" max="33" class="progress-input mt-1" onchange="saveProgress()">
+</div>
+</div>
+<p class="text-center mt-4 text-sm">15 card sets + 100 flamingos + 100 WAiNK + all 33 underwater for major 100% pieces. 3 sets = trophy.</p>
+</div>
+
 <div class="mb-10">
 <h3 class="text-2xl font-bold text-pink-400 mb-4 text-center">480 Collectible Cards – 18 Sets</h3>
 <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -179,62 +247,85 @@ body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #f
 <div class="card p-4 text-center"><strong>Right Wing: America's Hero</strong><br>36</div>
 <div class="card p-4 text-center"><strong>ED Comics Universe</strong><br>36</div>
 </div>
-<p class="text-center mt-4">Complete 3 sets for “Don’t Touch My Deck” trophy. 15 sets for 100%.</p>
+<p class="text-center mt-4">Sell at pawn shops (stay in collection). 3 sets = “Don’t Touch My Deck”. 15 sets for 100%.</p>
 </div>
 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-<div class="card p-6"><h3 class="font-bold text-pink-400">Cocaine Flamingos</h3><p>125 total. Destroy 100 for 100%. Black & white beak only. Drop sellable packages.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">WAiNK Scans</h3><p>~108-112 (Landmarks 31, Curiosities 35, Sculptures 23 + tags). Scan 100 for trophy. Use the WAiNK app.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Underwater Discoveries</h3><p>33 shipwrecks. All required for 100%. Linked to Kenton’s treasure.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Other</h3><p>Meditation spots (18), Magazines/books (27+), Styles & watches (79 total, 34 watches), Animals, Vehicles, Stunts.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Cocaine Flamingos</h3><p>125 total. Destroy 100 for 100%. Black & white beak only (yellow/black are deco). Drop sellable packages.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">WAiNK Scans</h3><p>~108-112 (Landmarks 31, Curiosities 35, Sculptures 23 + No Flusher tags). Scan 100 for “You WAiNKer!” trophy. Use WAiNK app (D-pad Up).</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Underwater Discoveries</h3><p>33 shipwrecks. All required for 100%. Linked to Kenton’s treasure dives.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Other</h3><p>Meditation (18, need 15), Magazines/books/comics (~34, need 30), Styles & watches (79 total incl. 34 luxury watches, need 70), Animals (255), Vehicles (277), Stunts (397).</p></div>
 </div>
 </section>
 
 <section id="more" class="max-w-6xl mx-auto px-4 py-16 bg-black/30">
 <h2 class="text-4xl font-bold neon mb-8 text-center">More Suggestions</h2>
 <div class="grid md:grid-cols-2 gap-6">
-<div class="card p-6"><h3 class="font-bold text-pink-400">Interactive Map Tracker</h3><p>Check off collectibles, unique weapons, safe codes as you find them. Save progress locally.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Vehicle Database</h3><p>All 277 base models, unique cars, handling stats, where to find rare ones.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Interactive Map Tracker</h3><p>Full pin map for collectibles, uniques, safes. Local progress.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Vehicle Database</h3><p>277 base models, unique cars, handling, rare finds.</p></div>
 <div class="card p-6"><h3 class="font-bold text-pink-400">Safe Codes & Money Spots</h3><p>Door codes, cash stashes, heist tips.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Character Deep Dives</h3><p>Full bios, relationships, mission involvement for Jason, Lucia, and side NPCs.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">Stunts & Challenges</h3><p>397 stunts, basketball hoops, etc.</p></div>
-<div class="card p-6"><h3 class="font-bold text-pink-400">PWA & Offline</h3><p>Already installable as an app on Android/iPhone via the browser. Add share button for social growth.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Full Character & NPC Bios</h3><p>Side characters, relationships, mission involvement.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">Stunts & Challenges</h3><p>397 stunts, basketball, etc.</p></div>
+<div class="card p-6"><h3 class="font-bold text-pink-400">PWA Enhancements</h3><p>Offline support, share button, install prompts.</p></div>
 </div>
-<p class="text-center mt-8">Want me to add any of these next? Or full searchable databases?</p>
+<p class="text-center mt-8">Tell me which to build next!</p>
 </section>
 
 <footer class="text-center py-8 text-sm opacity-60 border-t border-pink-900">
-<p>Leonida Secrets – Unofficial fan project. All data from community sources. GTA, Rockstar, and related marks are trademarks of their respective owners.</p>
+<p>Leonida Secrets – Unofficial fan project. All data from community sources (Dec 2026). GTA, Rockstar, and related marks are trademarks of their respective owners.</p>
 <p class="mt-2">Built with love for the Vice City vibes. Live at your Vercel URL.</p>
 </footer>
 
 <div id="modal" class="modal" onclick="closeModal()">
-<div class="bg-slate-900 p-8 rounded-xl max-w-lg mx-4 border border-pink-500" onclick="event.stopPropagation()">
+<div class="bg-slate-900 p-8 rounded-xl max-w-2xl mx-4 border border-pink-500 my-8" onclick="event.stopPropagation()">
 <h3 id="modalTitle" class="text-2xl font-bold text-pink-400 mb-4"></h3>
-<div id="modalBody"></div>
+<div id="modalBody" class="text-sm space-y-2"></div>
 <button onclick="closeModal()" class="mt-6 px-4 py-2 bg-pink-600 rounded">Close</button>
 </div>
 </div>
 
 <script>
+const cheats = {
+cheatMoney: { title: '$250,000', body: '<p><strong>Code:</strong> ↑ → ↓ ← ↑ ← ↓ →</p><p><strong>Unlock:</strong> Finish the main story.</p><p>Gives $250,000 instantly. One of the few available right after credits.</p>' },
+cheatAmmo: { title: 'Infinite Ammo', body: '<p><strong>Code:</strong> ↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓</p><p><strong>Unlock:</strong> Win 25 silver medals or higher at shooting ranges.</p><p>Ammo never runs out. No reloads.</p>' },
+cheatMaxAmmo: { title: 'Max Ammo', body: '<p><strong>Code:</strong> ↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←</p><p><strong>Unlock:</strong> Win 25 bronze medals or higher at shooting ranges.</p><p>Fills all current ammo to maximum.</p>' },
+cheatFocus: { title: 'Unlimited Focus', body: '<p><strong>Code:</strong> ↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →</p><p><strong>Unlock:</strong> Finish the main story.</p><p>Focus meter never drains.</p>' },
+cheatHeat: { title: 'Raise Heat Level', body: '<p><strong>Code:</strong> ← ↓ → ↓ ↑ ↓ ↑</p><p><strong>Unlock:</strong> Lose a 3-star wanted level 25 times.</p><p>Raises Heat across the map.</p>' },
+cheatDrunk: { title: 'Drunk', body: '<p><strong>Code:</strong> ↑ ← → ↑ ↑ ← → ↑ ← →</p><p><strong>Unlock:</strong> Spend $2,500 on alcohol.</p><p>Makes you and your partner drunk.</p>' },
+jason: { title: 'Jason Duval', body: '<p><strong>Played by:</strong> Dylan Rourke</p><p><strong>Background:</strong> Grew up around grifters and crooks. Joined the Army (reached Staff Sergeant) to escape a troubled youth but left on bad terms (no veteran benefits/loans). Drifted to the Leonida Keys, working for drug smuggler Brian Heder (rent-free house in exchange for jobs: smuggling, car theft, etc.). Best friend Cal Hampton. Wants an easy life.</p><p><strong>Relationship:</strong> Ex-partner of Lucia. They met while both trying to steal the same car. He is the father of her son Tomás (she didn’t tell him initially). Their bond has a relationship meter.</p><p><strong>Story notes:</strong> Early chapters focus on Keys life and picking Lucia up from prison. Gets pulled into bigger scores. Light spoilers only.</p>' },
+lucia: { title: 'Lucia Caminos', body: '<p><strong>Full name:</strong> Lucia Maria Rivera Caminos</p><p><strong>Played by:</strong> Manni L. Perez (first non-optional female protagonist in main-series GTA)</p><p><strong>Background:</strong> Born ~20 Nov 2000 in Bohan, Liberty City. Puerto Rican descent. Family moved to Vice City chasing the American Dream. Father taught her to fight from a young age. First stole a car at 14. Ambitious for the “good life” her mom dreamed of. Recently released from Leonida Penitentiary (robbery-related).</p><p><strong>Family:</strong> Son Tomás (with Jason; raised partly by aunt during prison). Mother Mia.</p><p><strong>Relationship:</strong> Partner to Jason Duval. Relationship has ups and downs with a visible meter. Drives much of the criminal rise in Vice City.</p><p><strong>Story notes:</strong> Prologue and early chapters involve prison release, ankle monitor, and building toward bigger scores. Determined and street-smart.</p>' }
+};
+
 function openModal(id) {
-const modal = document.getElementById('modal');
-const title = document.getElementById('modalTitle');
-const body = document.getElementById('modalBody');
-if (id === 'cheat1') {
-title.textContent = 'All Weapons Cheat';
-body.innerHTML = '<p>Open phone → enter the code (community lists vary; check in-game or guides). Unlocks full arsenal. Warning: may disable achievements.</p><p class="mt-2 text-sm">Typical steps: Pause → Phone → Cheat entry screen.</p>';
-} else if (id === 'cheat2') {
-title.textContent = 'Infinite Ammo';
-body.innerHTML = '<p>Phone code for unlimited ammo. No reloads needed. Use carefully.</p>';
-} else if (id === 'cheat3') {
-title.textContent = 'Wanted Level Down';
-body.innerHTML = '<p>Clears current wanted stars. Enter via phone.</p>';
-}
-modal.classList.add('active');
+const data = cheats[id];
+if (!data) return;
+document.getElementById('modalTitle').textContent = data.title;
+document.getElementById('modalBody').innerHTML = data.body;
+document.getElementById('modal').classList.add('active');
 }
 function closeModal() {
 document.getElementById('modal').classList.remove('active');
 }
+
+function saveProgress() {
+const data = {
+sets: document.getElementById('sets').value || 0,
+flamingos: document.getElementById('flamingos').value || 0,
+waink: document.getElementById('waink').value || 0,
+underwater: document.getElementById('underwater').value || 0
+};
+localStorage.setItem('leonidaProgress', JSON.stringify(data));
+}
+function loadProgress() {
+const saved = localStorage.getItem('leonidaProgress');
+if (saved) {
+const data = JSON.parse(saved);
+document.getElementById('sets').value = data.sets || 0;
+document.getElementById('flamingos').value = data.flamingos || 0;
+document.getElementById('waink').value = data.waink || 0;
+document.getElementById('underwater').value = data.underwater || 0;
+}
+}
+window.onload = loadProgress;
 </script>
 </body>
 </html>
