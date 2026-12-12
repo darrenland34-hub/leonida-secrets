@@ -3,124 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leonida Secrets | Unofficial Vice Vibes Companion</title>
+  <title>Leonida Secrets | Neon Vice Companion</title>
+  <meta name="description" content="Unofficial fan companion for GTA VI: cheats, Easter eggs, characters and Leonida map. Neon Vice City vibes.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a1a">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background: #0a0a1a; color: #e0e0ff; }
-    .neon-pink { text-shadow: 0 0 10px #ff00aa, 0 0 20px #ff00aa; color: #ff66cc; }
-    .neon-cyan { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; color: #66ffff; }
-    .card { background: rgba(20, 10, 40, 0.8); border: 1px solid #ff00aa55; backdrop-filter: blur(10px); }
-    .hero-bg { background: linear-gradient(135deg, #1a0a2a 0%, #0a1a2a 50%, #2a0a1a 100%); }
+    .neon-pink { text-shadow: 0 0 8px #ff00aa, 0 0 16px #ff00aa; color: #ff66cc; }
+    .neon-cyan { text-shadow: 0 0 8px #00ffff, 0 0 16px #00ffff; color: #66ffff; }
+    .card { background: rgba(15, 8, 30, 0.85); border: 1px solid #ff00aa44; backdrop-filter: blur(12px); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); border-color: #ff66cc; }
+    .hero-bg { background: linear-gradient(160deg, #12081f 0%, #0a1520 40%, #1a0a18 100%); }
+    .filter-btn.active { background: #ff00aa; color: white; }
+    input, select { background: #12081f; border: 1px solid #ff00aa55; color: #e0e0ff; }
   </style>
 </head>
-<body class="font-sans">
-  <nav class="fixed w-full bg-black/80 backdrop-blur z-50 border-b border-pink-500/30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-      <h1 class="text-xl font-bold neon-pink">Leonida Secrets</h1>
-      <div class="space-x-6 text-sm">
-        <a href="#cheats" class="hover:text-pink-400">Cheats</a>
-        <a href="#secrets" class="hover:text-cyan-400">Secrets</a>
-        <a href="#characters" class="hover:text-pink-400">Characters</a>
-        <a href="#map" class="hover:text-cyan-400">Map</a>
+<body class="font-sans antialiased">
+  <nav class="fixed w-full bg-black/85 backdrop-blur-md z-50 border-b border-pink-500/40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🌴</span>
+        <h1 class="text-xl font-black neon-pink">Leonida Secrets</h1>
       </div>
+      <div class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="#cheats" class="hover:text-pink-400 transition">Cheats</a>
+        <a href="#secrets" class="hover:text-cyan-400 transition">Secrets</a>
+        <a href="#characters" class="hover:text-pink-400 transition">Characters</a>
+        <a href="#map" class="hover:text-cyan-400 transition">Map</a>
+      </div>
+      <button id="install-btn" class="text-xs bg-pink-600/80 hover:bg-pink-500 px-3 py-1 rounded hidden">Add to Home</button>
     </div>
   </nav>
 
-  <header class="hero-bg pt-32 pb-20 text-center px-4">
-    <h2 class="text-5xl md:text-7xl font-black neon-pink mb-4">Vice After Dark</h2>
-    <p class="text-xl md:text-2xl text-cyan-300 mb-6">Your unofficial guide to the neon-soaked secrets of Leonida</p>
-    <p class="text-sm text-gray-400 max-w-2xl mx-auto">Fan-made companion for Grand Theft Auto VI. Not affiliated with Rockstar Games. All trademarks are property of their owners. Content drawn from public player reports for entertainment only.</p>
+  <header class="hero-bg pt-28 pb-16 text-center px-4 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-pink-500 via-transparent to-cyan-500"></div>
+    <h2 class="text-4xl md:text-6xl font-black neon-pink mb-3 relative">Vice After Dark</h2>
+    <p class="text-lg md:text-xl text-cyan-300 mb-4 relative">The unofficial neon companion for Leonida’s secrets</p>
+    <p class="text-xs text-gray-500 max-w-xl mx-auto relative">Fan-made • Not affiliated with Rockstar Games • Based on public player reports • For entertainment only</p>
   </header>
 
-  <section id="cheats" class="py-16 px-4 max-w-6xl mx-auto">
-    <h3 class="text-4xl font-bold neon-cyan mb-8 text-center">Cheat Codes</h3>
-    <p class="text-center text-gray-300 mb-8">~61 cheats unlock after finishing the story. Enter via phone: open with Up, hold L1/LB + press R1/RB, then D-pad sequence. Cheats disable saving & trophies for the session.</p>
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="card p-6 rounded-xl">
-        <h4 class="text-xl font-bold text-pink-400 mb-2">$250,000</h4>
-        <p class="text-sm text-gray-300">Up → Down ← Up ← Down →</p>
-        <p class="text-xs text-cyan-300 mt-2">Unlock: Finish the story</p>
-      </div>
-      <div class="card p-6 rounded-xl">
-        <h4 class="text-xl font-bold text-pink-400 mb-2">Drunk Mode</h4>
-        <p class="text-sm text-gray-300">Up ← Right Up Up ← Right Up ← Right</p>
-        <p class="text-xs text-cyan-300 mt-2">Unlock: Spend $2,500 on alcohol</p>
-      </div>
-      <div class="card p-6 rounded-xl">
-        <h4 class="text-xl font-bold text-pink-400 mb-2">Max Ammo</h4>
-        <p class="text-sm text-gray-300">Down Up Right Down ← ← Up Up Down ←</p>
-        <p class="text-xs text-cyan-300 mt-2">Unlock: 25 bronze+ shooting medals</p>
-      </div>
-      <div class="card p-6 rounded-xl">
-        <h4 class="text-xl font-bold text-pink-400 mb-2">Infinite Ammo</h4>
-        <p class="text-sm text-gray-300">Down Up Right Down ← ← Up Down Down Down</p>
-        <p class="text-xs text-cyan-300 mt-2">Unlock: 25 silver+ shooting medals</p>
-      </div>
-      <!-- More can be added -->
+  <!-- Cheats -->
+  <section id="cheats" class="py-12 px-4 max-w-7xl mx-auto">
+    <h3 class="text-3xl font-bold neon-cyan mb-4 text-center">Cheat Codes</h3>
+    <p class="text-center text-gray-400 text-sm mb-6">61 cheats total. Unlock after story + individual challenges. Phone: ↑ hold L1/LB + R1/RB then D-pad. Disables saves & trophies.</p>
+    <div class="flex flex-wrap justify-center gap-2 mb-6" id="cheat-filters">
+      <button class="filter-btn active px-4 py-1 rounded-full text-sm border border-pink-500/50" data-cat="all">All</button>
+      <button class="filter-btn px-4 py-1 rounded-full text-sm border border-pink-500/50" data-cat="player">Player</button>
+      <button class="filter-btn px-4 py-1 rounded-full text-sm border border-pink-500/50" data-cat="combat">Combat</button>
+      <button class="filter-btn px-4 py-1 rounded-full text-sm border border-pink-500/50" data-cat="vehicle">Vehicles</button>
+      <button class="filter-btn px-4 py-1 rounded-full text-sm border border-pink-500/50" data-cat="world">World</button>
     </div>
-    <p class="text-center text-sm text-gray-500 mt-8">Full list of 61 grows with community confirmation. Always verify in-game.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="cheat-grid"></div>
   </section>
 
-  <section id="secrets" class="py-16 px-4 bg-black/40">
-    <div class="max-w-6xl mx-auto">
-      <h3 class="text-4xl font-bold neon-pink mb-8 text-center">Hidden Secrets</h3>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">Portal to 2002 Vice City</h4>
-          <p class="text-sm text-gray-300">Activate 12 LPL substations in the order spelling "LIFE IS PASSING ME BY", then enter the pink portal at the power station. Reward: classic Hawaiian shirt & chopper.</p>
-        </div>
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">Skunk Ape</h4>
-          <p class="text-sm text-gray-300">Leonida's Bigfoot roams the swamps. Follow flyers and night trails for cash and a rifle.</p>
-        </div>
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">UFO Abduction</h4>
-          <p class="text-sm text-gray-300">Near Starlet Motel in Kelly County around 2 AM. Unlocks a trophy.</p>
-        </div>
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">Radio Tower Eggs</h4>
-          <p class="text-sm text-gray-300">Climb the tallest tower for a nest of painted eggs and a short scene.</p>
-        </div>
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">Ninja Turtles</h4>
-          <p class="text-sm text-gray-300">End of a storm drain. Four turtles + pizza boxes.</p>
-        </div>
-        <div class="card p-6 rounded-xl">
-          <h4 class="text-lg font-bold text-cyan-400 mb-2">Christine</h4>
-          <p class="text-sm text-gray-300">Killer car nod in a farm garage. Check the plates.</p>
-        </div>
-      </div>
+  <!-- Secrets -->
+  <section id="secrets" class="py-12 px-4 bg-black/30">
+    <div class="max-w-7xl mx-auto">
+      <h3 class="text-3xl font-bold neon-pink mb-6 text-center">Hidden Secrets & Easter Eggs</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="secret-grid"></div>
     </div>
   </section>
 
-  <section id="characters" class="py-16 px-4 max-w-6xl mx-auto">
-    <h3 class="text-4xl font-bold neon-cyan mb-8 text-center">Key Characters</h3>
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="card p-8 rounded-xl">
-        <h4 class="text-2xl font-bold text-pink-400 mb-3">Jason Duval</h4>
-        <p class="text-gray-300">Ex-Army guy from the Keys who runs with local drug crews. Wants the easy life, but the game keeps getting harder. Partners with Lucia.</p>
-      </div>
-      <div class="card p-8 rounded-xl">
-        <h4 class="text-2xl font-bold text-pink-400 mb-3">Lucia Caminos</h4>
-        <p class="text-gray-300">Fighter trained by her dad. Fresh out of Leonida Penitentiary after protecting family. Chasing the good life her mom dreamed of from Liberty City days.</p>
-      </div>
-    </div>
-    <p class="text-center text-sm text-gray-500 mt-6">More NPCs and side characters fill the neon streets of Vice City and beyond.</p>
+  <!-- Characters -->
+  <section id="characters" class="py-12 px-4 max-w-7xl mx-auto">
+    <h3 class="text-3xl font-bold neon-cyan mb-6 text-center">Characters</h3>
+    <div class="grid md:grid-cols-2 gap-6" id="char-grid"></div>
   </section>
 
-  <section id="map" class="py-16 px-4 bg-gradient-to-b from-black/40 to-transparent">
-    <div class="max-w-4xl mx-auto text-center">
-      <h3 class="text-4xl font-bold neon-pink mb-6">Leonida Overview</h3>
-      <p class="text-gray-300 mb-8">Five counties under the neon glow: Lummox, Kelly, Leonard, Vice-Dale, and Mariana. Vice City is the beating heart — palm-lined, art deco, pure after-hours energy.</p>
-      <div class="card p-8 rounded-xl inline-block">
-        <p class="text-cyan-300">Regions highlight different vibes: swampy mysteries in the south, high-rise crime in the city, Keys coastal runs up north.</p>
-      </div>
+  <!-- Map -->
+  <section id="map" class="py-12 px-4 bg-gradient-to-b from-black/40 to-transparent">
+    <div class="max-w-5xl mx-auto text-center">
+      <h3 class="text-3xl font-bold neon-pink mb-4">Leonida Map</h3>
+      <p class="text-gray-400 text-sm mb-8">~175 km² fictional Florida. Five counties. Vice City is the neon heart in Vice-Dale County.</p>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 text-left" id="county-grid"></div>
     </div>
   </section>
 
-  <footer class="py-8 text-center text-xs text-gray-600 border-t border-pink-500/20">
-    <p>Unofficial fan project • Not affiliated with Rockstar Games or Take-Two Interactive • Use at your own risk • Content based on public reports as of Dec 2026</p>
-    <p class="mt-2">Built with neon love for the Vice City after-hours crowd</p>
+  <footer class="py-6 text-center text-[10px] text-gray-600 border-t border-pink-500/20">
+    <p>Unofficial fan project. Not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. All trademarks are the property of their respective owners.</p>
+    <p class="mt-1">Content compiled from public player reports as of December 2026. Always verify in-game. Use at your own risk.</p>
+    <p class="mt-2 neon-pink text-xs">Built for the Vice City after-hours crowd</p>
   </footer>
+
+  <script>
+    const cheats = [
+      {name:"$250,000", cat:"player", code:"↑ → ↓ ← ↑ ← ↓ →", unlock:"Finish story", effect:"Adds $250k"},
+      {name:"Unlimited Focus", cat:"player", code:"↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →", unlock:"Finish story", effect:"Focus never drains"},
+      {name:"Drunk", cat:"player", code:"↑ ← → ↑ ↑ ← → ↑ ← →", unlock:"Spend $2,500 on alcohol", effect:"You + partner drunk"},
+      {name:"Body Armor", cat:"player", code:"↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓", unlock:"100 workouts", effect:"Adds armor"},
+      {name:"No Fall Damage", cat:"player", code:"↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓", unlock:"20x 40ft freefalls", effect:"No fall damage"},
+      {name:"Max Ammo", cat:"combat", code:"↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←", unlock:"25 bronze+ medals", effect:"Max ammo"},
+      {name:"Infinite Ammo", cat:"combat", code:"↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓", unlock:"25 silver+ medals", effect:"Never runs out"},
+      {name:"No Reload", cat:"combat", code:"↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑", unlock:"25 gold medals", effect:"No reload"},
+      {name:"Attack Force", cat:"combat", code:"↓ ↑ ← ← → ↓ ↓ ↑ ↓", unlock:"Finish story", effect:"Launches targets"},
+      {name:"Interstate Ambulance", cat:"vehicle", code:"← ↑ → ↓ ← → → →", unlock:"Discover in Progress", effect:"Spawns ambulance"},
+      {name:"Airboat 09", cat:"vehicle", code:"← ↑ → ↓ ← ↓ ↑ →", unlock:"5 survival challenges", effect:"Spawns airboat"},
+      {name:"Rhino Tank", cat:"vehicle", code:"← ↑ → ↓ ← → ← ↑", unlock:"All survival challenges", effect:"Spawns tank"},
+      {name:"Cycle Weather", cat:"world", code:"↓ → ↑ ↓ → ↑ →", unlock:"Reveal entire map", effect:"Changes weather"},
+      {name:"Pause Time", cat:"world", code:"↓ → ↑ ↓ → ↑ ←", unlock:"Find 20 watches", effect:"Pauses time"}
+    ];
+    const secrets = [
+      {title:"Portal to 2002 Vice City", desc:"Activate 12 LPL substations spelling LIFE IS PASSING ME BY then enter pink portal at power station. Rewards: Tommy’s Hawaiian shirt + chopper bike."},
+      {title:"Skunk Ape", desc:"Leonida’s Bigfoot in Mariana/Kelly swamps. Follow flyers at night for cash + rifle."},
+      {title:"UFO Abduction", desc:"Kelly County near Starlet Motel ~2 AM. Unlocks trophy."},
+      {title:"Radio Tower Eggs", desc:"Climb tallest tower in Vice-Dale for nest of painted eggs + short scene."},
+      {title:"Ninja Turtles", desc:"End of a storm drain. Four turtles with pizza boxes."},
+      {title:"Christine", desc:"Killer car nod in a farm garage. Check the license plate."},
+      {title:"Dexter Apartment", desc:"Trinity Apartments on Washington Island. Rooftop tools + boat nod."},
+      {title:"Silent Hill Hotel", desc:"Marbelle Hotel in Crosstown. Fog and a safe code on the roof."}
+    ];
+    const characters = [
+      {name:"Jason Duval", desc:"Ex-Army. Grew up around grifters. Runs jobs for drug crews in the Keys. Wants the easy life. Partners with Lucia."},
+      {name:"Lucia Caminos", desc:"Trained to fight by her father. Fresh from Leonida Penitentiary. Chasing the good life her mom dreamed of since Liberty City."},
+      {name:"Cal Hampton", desc:"Conspiracy-minded friend of Jason. Listens to Coast Guard radio."},
+      {name:"Brian Heder", desc:"Veteran smuggler who lets Jason crash at his place in exchange for work."}
+    ];
+    const counties = [
+      {name:"Lummox", vibe:"Northern wilds, Mount Kalaga, forests & rural towns"},
+      {name:"Kelly", vibe:"West/central, Port Gellhorn, coastal industry & mysteries"},
+      {name:"Leonard", vibe:"East, Lake Leonida, Ambrosia, more open country"},
+      {name:"Vice-Dale", vibe:"Southeast neon heart. Vice City, beaches, art deco, nightlife"},
+      {name:"Mariana", vibe:"Southwest Keys & Grassrivers swamps, alligators & islands"}
+    ];
+
+    function renderCheats(filter = "all") {
+      const grid = document.getElementById("cheat-grid");
+      grid.innerHTML = cheats.filter(c => filter === "all" || c.cat === filter).map(c => `
+        <div class="card p-4 rounded-xl">
+          <div class="flex justify-between items-start mb-1">
+            <h4 class="font-bold text-pink-400">${c.name}</h4>
+            <span class="text-[10px] uppercase tracking-wider text-cyan-400">${c.cat}</span>
+          </div>
+          <p class="text-xs font-mono text-gray-300 mb-1">${c.code}</p>
+          <p class="text-xs text-gray-400">${c.effect}</p>
+          <p class="text-[10px] text-cyan-300 mt-1">Unlock: ${c.unlock}</p>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCheats(btn.dataset.cat);
+      });
+    });
+    renderCheats();
+
+    document.getElementById("secret-grid").innerHTML = secrets.map(s => `
+      <div class="card p-5 rounded-xl">
+        <h4 class="font-bold text-cyan-400 mb-2">${s.title}</h4>
+        <p class="text-sm text-gray-300">${s.desc}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("char-grid").innerHTML = characters.map(c => `
+      <div class="card p-6 rounded-xl">
+        <h4 class="text-xl font-bold text-pink-400 mb-2">${c.name}</h4>
+        <p class="text-sm text-gray-300">${c.desc}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("county-grid").innerHTML = counties.map(c => `
+      <div class="card p-4 rounded-xl">
+        <h4 class="font-bold text-pink-400 text-sm">${c.name}</h4>
+        <p class="text-xs text-gray-400 mt-1">${c.vibe}</p>
+      </div>
+    `).join("");
+
+    // Simple PWA install prompt
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("install-btn").classList.remove("hidden");
+    });
+    document.getElementById("install-btn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById("install-btn").classList.add("hidden");
+      }
+    });
+  </script>
 </body>
 </html>

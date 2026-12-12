@@ -1,13 +1,17 @@
 # Leonida Secrets
 
-Unofficial fan-made companion site for Grand Theft Auto VI secrets, cheats, characters, and Vice City vibes.
+**Unofficial fan companion** for Grand Theft Auto VI.
 
-**Not affiliated with Rockstar Games.** All trademarks belong to their respective owners. This is a fan project for entertainment purposes only, based on publicly reported information.
+Neon Vice City aesthetic. Cheats, Easter eggs, characters, and Leonida map overview.
 
-## Features
-- Cheat code references
-- Easter eggs and secrets
-- Character overviews
-- Neon Vice City aesthetic
+- Not affiliated with Rockstar Games
+- Content based on public player reports
+- Progressive Web App — add to home screen on iOS/Android for app-like experience
 
-Deployed on Vercel. Open source on GitHub.
+Live: https://leonida-secrets-justmemyselfandi2.vercel.app
+
+## Growth ideas
+- Share on Reddit r/GTA6, r/GrandTheftAutoVI
+- Post screenshots on X with #GTA6 #Leonida
+- SEO-friendly titles and meta
+- Expand with community-submitted finds
